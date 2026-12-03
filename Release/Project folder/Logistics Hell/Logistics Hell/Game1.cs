@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
+using static Microsoft.Xna.Framework.MathHelper.Random;
 
 namespace Logistics_Hell
 {
@@ -60,14 +61,12 @@ namespace Logistics_Hell
 
         private const int ScreenWidth = 520;
         private const int ScreenHeight = 920;
-        private const int AsteroidSize = 72;
+        private const int AsteroidSize = 80;
         private const int PodSize = 48;
 
         private Vector2 _playerPosition;
         private int _score;
         private int _health;
-        private float _timeRemaining;
-        private const float StartingTime = 45f;
         private bool _gameWon = false;
         private bool _gameLose = false;
 
@@ -79,6 +78,21 @@ namespace Logistics_Hell
         private const float PlayAreaTop = 620f;
         private const float PlayAreaBottom = 920f;
         private const float NormalSpeed = 240f;
+
+        // Enemyes
+        private readonly float[] _laneYPositions =
+{
+            150f,
+            230f,
+            310f,
+            390f
+        };
+        private readonly Random _random = new Random();
+        private const float EnemySpeed = 140f;
+        private const float SpawnInterval = 1f;
+        private float _spawnTimer = 0f;
+        private readonly List<Vector2> _enemyPositions =
+    new List<Vector2>();
 
         private KeyboardState _previousKeyboard;
 
@@ -119,7 +133,12 @@ namespace Logistics_Hell
             ResetGame();
         }
 
-
+        private void SpawnAsteroid()
+        {
+            int laneIndex = _random.Next(_laneYPositions.Length);
+            float laneY = _laneYPositions[laneIndex];
+            _enemyPositions.Add(new Vector2(ScreenWidth, laneY));
+        }
 
         private void ResetGame()
         {
@@ -133,13 +152,13 @@ namespace Logistics_Hell
                 PodSize
                 ));
             _pods.Add(new GameItem(
-                new Vector2(540f, 260f),
+                new Vector2(260f, 540f),
                 _podSource,
                 PodSize,
                 PodSize
                 ));
             _pods.Add(new GameItem(
-                new Vector2(810f, 390f),
+                new Vector2(390f, 810f),
                 _podSource,
                 PodSize,
                 PodSize
@@ -153,13 +172,13 @@ namespace Logistics_Hell
                 AsteroidSize
                 ));
             _asteroids.Add(new GameItem(
-                new Vector2(605f, 159f),
+                new Vector2(159f, 605f),
                 _asteroidSource,
                 AsteroidSize,
                 AsteroidSize
                 ));
             _asteroids.Add(new GameItem(
-                new Vector2(800f, 285f),
+                new Vector2(285f, 600f),
                 _asteroidSource,
                 AsteroidSize,
                 AsteroidSize
@@ -169,7 +188,6 @@ namespace Logistics_Hell
             _health = 3;
             _feedbackMessage = string.Empty;
             _feedbackTimer = 0f;
-            _timeRemaining = StartingTime;
             _gameWon = false;
             _gameLose = false;
             _previousKeyboard = Keyboard.GetState();
@@ -393,12 +411,12 @@ namespace Logistics_Hell
             _spriteBatch.DrawString(
                 _font,
                 "Press ENTER to start",
-                new Vector2(ScreenWidth / 2f, 290f),
+                new Vector2(ScreenWidth / 7f, 240f),
                 Color.LimeGreen);
             _spriteBatch.DrawString(
                 _font,
                 "Move: WASD or arrow keys | Pause: P",
-                new Vector2(ScreenWidth / 2f, 330f),
+                new Vector2(ScreenWidth / 7f, 270f),
                 Color.LightGray);
             _spriteBatch.DrawString(
                 _font,

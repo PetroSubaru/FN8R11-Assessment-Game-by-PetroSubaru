@@ -1,15 +1,15 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {}
+    "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {}
   },
   "projects": {
-    "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {
+    "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
+        "projectUniqueName": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
         "projectName": "Logistics Hell",
-        "projectPath": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
+        "projectPath": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
         "packagesPath": "C:\\Users\\A0210177\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\obj\\",
         "projectStyle": "PackageReference",
