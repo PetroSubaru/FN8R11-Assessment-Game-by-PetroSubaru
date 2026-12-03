@@ -20,6 +20,7 @@ Once the player has lost all their health, the game will end with message "Missi
 The player will see "Mission complete!"  message, the amount of collectables he has collected and will be able to restart the game.
 If player get all collectables he will see the secret sprite. 
 
+
 -- Old idea --
 The player must avoid the asteroids to score points before player health reaches zero,
 which is reduced by asteroids that collide with them.
@@ -38,7 +39,7 @@ Objects begin to spawn at the top of the screen and move towards the bottom edge
 Amount of collectables - 0 / 3;
 At the start player has 3 / 3 healh points.
 
-Normal rules: If a player bumps into moving enemy objects (hedgehogs, mines, drones, wrecked cars), 
+Normal rules: If a player bumps into moving enemy objects (czech hedgehogs, mines, drones, wrecked cars), 
 they will lose 1 health point. There are also health points to collect, and 3 collectables.
 
 Success condition: 
