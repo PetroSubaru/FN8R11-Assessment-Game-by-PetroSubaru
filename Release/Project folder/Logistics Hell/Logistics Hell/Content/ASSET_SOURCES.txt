@@ -1,0 +1,48 @@
+FN8R 11 Games Programming - Week 7 Asset Sources
+
+space_background.png
+Creator: Gordon Stirling
+Source: Supplied directly with the Week 7 learning materials.
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
+
+space_rescue_sprites.png
+Creator: Gordon Stirling
+Source: Supplied directly with the Week 7 learning materials.
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
+
+HudFont.spritefont
+Creator: Gordon Stirling
+Source: Supplied directly with the Week 7 learning materials.
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+Font reference: Arial, a system font installed on the campus Windows computers.
+
+Permitted use
+These files may be copied, modified and redistributed for Ayrshire College
+teaching, student practice and assessment preparation.
+
+FN8R 11 Games Programming - Week 12 Sound Assets
+==================================================
+
+Files
+-----
+menu_select.wav - short interface confirmation sound
+collect.wav     - ascending collectible sound
+damage.wav      - descending damage sound
+
+Source and permission
+---------------------
+These original sound effects were generated procedurally for the Ayrshire College
+FN8R 11 Games Programming teaching materials. They do not contain recordings or
+samples taken from an external source.
+
+Students may use and adapt these files in class exercises and in their FN8R 11
+assessment game. If they are used in an assessment project, the README credits or
+asset table should identify them as "Ayrshire College FN8R 11 teaching assets".
+
+The filenames may be changed after they have been added to the MonoGame Content
+Pipeline, but the project README should still record the original source.
