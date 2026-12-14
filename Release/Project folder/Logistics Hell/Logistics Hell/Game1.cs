@@ -14,7 +14,7 @@ namespace Logistics_Hell
         private SpriteBatch _spriteBatch;
 
         private Texture2D _pixel;
-        private Texture2D _background;
+        private ScrollingBackground _myBackground;
         private Texture2D _spriteSheet;
         private SpriteFont _font;
 
@@ -61,37 +61,40 @@ namespace Logistics_Hell
 
         private const int ScreenWidth = 520;
         private const int ScreenHeight = 920;
-        private const int AsteroidSize = 80;
+        private const int HazardSize = 60;
         private const int PodSize = 48;
 
         private Vector2 _playerPosition;
-        private int _score;
         private int _health;
         private bool _gameWon = false;
         private bool _gameLose = false;
 
-        private const int PlayerWidth = 80;
-        private const int PlayerHeight = 100;
+        private const int PlayerWidth = 60;
+        private const int PlayerHeight = 80;
 
-        private const float PlayAreaLeft = 40f;
-        private const float PlayAreaRight = 480f;
+        private const float PlayAreaLeft = 85f;
+        private const float PlayAreaRight = 445f;
         private const float PlayAreaTop = 620f;
         private const float PlayAreaBottom = 920f;
         private const float NormalSpeed = 240f;
+        private const float BackgroundSpeed = 200f;
+
 
         // Enemyes
-        private readonly float[] _laneYPositions =
+        private readonly float[] _laneXPositions =
 {
-            150f,
-            230f,
-            310f,
-            390f
+            85f,
+            145f,
+            205f,
+            265f,
+            295f,
+            355f
         };
         private readonly Random _random = new Random();
-        private const float EnemySpeed = 140f;
+        private const float HazardSpeed = 200f;
         private const float SpawnInterval = 1f;
         private float _spawnTimer = 0f;
-        private readonly List<Vector2> _enemyPositions =
+        private readonly List<Vector2> _hazardPositions =
     new List<Vector2>();
 
         private KeyboardState _previousKeyboard;
@@ -121,7 +124,10 @@ namespace Logistics_Hell
             _pixel = new Texture2D(GraphicsDevice, 1, 1);
             _pixel.SetData(new[] { Color.White });
 
-            _background = Content.Load<Texture2D>("Textures/space_background");
+            _myBackground = new ScrollingBackground();
+            Texture2D background = Content.Load<Texture2D>("Textures/space_background");
+            _myBackground.Load(GraphicsDevice, background);
+
             _spriteSheet = Content.Load<Texture2D>("Textures/space_rescue_sprites");
 
             _menuSound = Content.Load<SoundEffect>("Sounds/menu_select");
@@ -133,11 +139,11 @@ namespace Logistics_Hell
             ResetGame();
         }
 
-        private void SpawnAsteroid()
+        private void SpawnHazard()
         {
-            int laneIndex = _random.Next(_laneYPositions.Length);
-            float laneY = _laneYPositions[laneIndex];
-            _enemyPositions.Add(new Vector2(ScreenWidth, laneY));
+            int laneIndex = _random.Next(_laneXPositions.Length);
+            float laneX = _laneXPositions[laneIndex];
+            _hazardPositions.Add(new Vector2(laneX, -60));
         }
 
         private void ResetGame()
@@ -168,23 +174,22 @@ namespace Logistics_Hell
             _asteroids.Add(new GameItem(
                 new Vector2(410f, 370f),
                 _asteroidSource,
-                AsteroidSize,
-                AsteroidSize
+                HazardSize,
+                HazardSize
                 ));
             _asteroids.Add(new GameItem(
                 new Vector2(159f, 605f),
                 _asteroidSource,
-                AsteroidSize,
-                AsteroidSize
+                HazardSize,
+                HazardSize
                 ));
             _asteroids.Add(new GameItem(
                 new Vector2(285f, 600f),
                 _asteroidSource,
-                AsteroidSize,
-                AsteroidSize
+                HazardSize,
+                HazardSize
                 ));
 
-            _score = 0;
             _health = 3;
             _feedbackMessage = string.Empty;
             _feedbackTimer = 0f;
@@ -206,6 +211,14 @@ namespace Logistics_Hell
             float deltaTime =
                 (float)gameTime.ElapsedGameTime.TotalSeconds;
 
+            GameStateUpdater(currentKeyboard, deltaTime);
+
+            _previousKeyboard = currentKeyboard;
+            base.Update(gameTime);
+        }
+
+        private void GameStateUpdater(KeyboardState currentKeyboard, float deltaTime)
+        {
             // Game state updater
             switch (_gameState)
             {
@@ -254,9 +267,6 @@ namespace Logistics_Hell
                     }
                     break;
             }
-
-            _previousKeyboard = currentKeyboard;
-            base.Update(gameTime);
         }
 
         private void ShowFeedback(string message, Color colour)
@@ -283,7 +293,11 @@ namespace Logistics_Hell
         {
             Vector2 direction = ReadMovement(currentKeyboard);
 
+            _myBackground.Update(deltaTime * BackgroundSpeed);
+
             MovePlayer(direction, deltaTime);
+
+            HazardsSpawnerAndRemover(deltaTime);
 
             Rectangle playerBounds = GetPlayerBounds();
             PodsHitBox(playerBounds);
@@ -291,6 +305,38 @@ namespace Logistics_Hell
 
             UpdateFeedback(deltaTime);
             UpdateTimerAndResult(deltaTime);
+        }
+
+        private void HazardsSpawnerAndRemover(float deltaTime)
+        {
+            _spawnTimer += deltaTime;
+
+            while (_spawnTimer >= SpawnInterval)
+            {
+                SpawnHazard();
+                _spawnTimer -= SpawnInterval;
+            }
+
+            for (int index = 0;
+                index < _hazardPositions.Count;
+                index++)
+            {
+                Vector2 position = _hazardPositions[index];
+                position.Y += HazardSpeed * deltaTime;
+                _hazardPositions[index] = position;
+            }
+
+            for (int index = _hazardPositions.Count - 1;
+                index >= 0;
+                index--)
+            {
+
+                //Сheck whether the asteroid has moved off-screen before removing it
+                if (_hazardPositions[index].Y > ScreenHeight)
+                {
+                    _hazardPositions.RemoveAt(index);
+                }
+            }
         }
 
         private void UpdateTimerAndResult(float deltaTime)
@@ -338,7 +384,6 @@ namespace Logistics_Hell
             {
                 if (shipBounds.Intersects(_pods[index].Bounds))
                 {
-                    _score = _score + 10;
                     _collectSound.Play();
                     ShowFeedback("Item collected", Color.LimeGreen);
                     _pods.RemoveAt(index);
@@ -558,14 +603,25 @@ namespace Logistics_Hell
 
         private void DrawWorld()
         {
-            _spriteBatch.Draw(
-                _background,
-                new Rectangle(0, 0, ScreenWidth, ScreenHeight),
-                Color.White
-                );
+            _myBackground.Draw(
+                _spriteBatch,
+                Color.White);
 
             DrawItem(_pods);
             DrawItem(_asteroids);
+
+            foreach (Vector2 asteroidPosition in _hazardPositions)
+            {
+                _spriteBatch.Draw(
+                    _spriteSheet,
+                    new Rectangle(
+                        (int)asteroidPosition.X,
+                        (int)asteroidPosition.Y,
+                        HazardSize,
+                        HazardSize),
+                    _asteroidSource,
+                    Color.White);
+            }
 
             _spriteBatch.Draw(
                 _spriteSheet,
@@ -578,8 +634,7 @@ namespace Logistics_Hell
                 Color.White
                 );
 
-            string hud = "Score: " + _score +
-                " . Health: " + _health;
+            string hud = "Health: " + _health;
             _spriteBatch.DrawString(
                 _font,
                 hud,

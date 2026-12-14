@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {}
+    "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {}
   },
   "projects": {
-    "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {
+    "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
+        "projectUniqueName": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
         "projectName": "Logistics Hell",
-        "projectPath": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project Folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
-        "packagesPath": "C:\\Users\\A0210177\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\obj\\",
+        "projectPath": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Logistics Hell.csproj",
+        "packagesPath": "C:\\Users\\zaxap\\.nuget\\packages\\",
+        "outputPath": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\A0210177\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\zaxap\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -45,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net9.0": {
@@ -72,12 +72,30 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.23, 9.0.23]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[9.0.23, 9.0.23]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.23, 9.0.23]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[9.0.23, 9.0.23]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
