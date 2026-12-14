@@ -4,7 +4,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-using static Microsoft.Xna.Framework.MathHelper.Random;
 
 namespace Logistics_Hell
 {
@@ -69,30 +68,30 @@ namespace Logistics_Hell
         private bool _gameWon = false;
         private bool _gameLose = false;
 
-        private const int PlayerWidth = 60;
-        private const int PlayerHeight = 80;
+        private const int PlayerWidth = 40;
+        private const int PlayerHeight = 60;
 
         private const float PlayAreaLeft = 85f;
         private const float PlayAreaRight = 445f;
         private const float PlayAreaTop = 620f;
         private const float PlayAreaBottom = 920f;
-        private const float NormalSpeed = 240f;
+        private const float NormalSpeed = 280f;
         private const float BackgroundSpeed = 200f;
 
 
         // Enemyes
         private readonly float[] _laneXPositions =
-{
+        {
             85f,
             145f,
             205f,
             265f,
-            295f,
-            355f
+            325f,
+            385f
         };
         private readonly Random _random = new Random();
         private const float HazardSpeed = 200f;
-        private const float SpawnInterval = 1f;
+        private const float SpawnInterval = 0.8f;
         private float _spawnTimer = 0f;
         private readonly List<Vector2> _hazardPositions =
     new List<Vector2>();
@@ -150,35 +149,24 @@ namespace Logistics_Hell
         {
             _playerPosition = new Vector2(220f, 800f);
 
-            _pods.Clear();
+            _hazardPositions.Clear();
             _pods.Add(new GameItem(
-                new Vector2(250f, 170f),
-                _podSource,
-                PodSize,
-                PodSize
-                ));
-            _pods.Add(new GameItem(
-                new Vector2(260f, 540f),
-                _podSource,
-                PodSize,
-                PodSize
-                ));
-            _pods.Add(new GameItem(
-                new Vector2(390f, 810f),
+                new Vector2(420f, 700f),
                 _podSource,
                 PodSize,
                 PodSize
                 ));
 
+
             _asteroids.Clear();
             _asteroids.Add(new GameItem(
-                new Vector2(410f, 370f),
+                new Vector2(410f, 670f),
                 _asteroidSource,
                 HazardSize,
                 HazardSize
                 ));
             _asteroids.Add(new GameItem(
-                new Vector2(159f, 605f),
+                new Vector2(420f, 700f),
                 _asteroidSource,
                 HazardSize,
                 HazardSize
@@ -301,7 +289,7 @@ namespace Logistics_Hell
 
             Rectangle playerBounds = GetPlayerBounds();
             PodsHitBox(playerBounds);
-            AsteroidsHitBox(playerBounds);
+            HazardsHitBox(playerBounds);
 
             UpdateFeedback(deltaTime);
             UpdateTimerAndResult(deltaTime);
@@ -393,20 +381,32 @@ namespace Logistics_Hell
             return shipBounds;
         }
 
-        private void AsteroidsHitBox(Rectangle shipBounds)
+        private void HazardsHitBox(Rectangle shipBounds)
         {
             // The asteroid hit box and hit detecion
-            for (int index = _asteroids.Count - 1;
+            for (int index = _hazardPositions.Count - 1;
                  index >= 0;
                  index--)
             {
+                Vector2 hazardPosition = _hazardPositions[index];
 
-                if ((shipBounds.Intersects(_asteroids[index].Bounds)) && _health > 0)
+                Rectangle hazardBounds = new Rectangle(
+                    (int)hazardPosition.X,
+                    (int)hazardPosition.Y,
+                    HazardSize,
+                    HazardSize
+ );
+
+                if ((shipBounds.Intersects(hazardBounds)) && _health > 0)
                 {
                     _health--;
                     _damageSound.Play();
                     ShowFeedback("Hull damagel: -1 health", Color.OrangeRed);
-                    _asteroids.RemoveAt(index);
+                    _hazardPositions.RemoveAt(index);
+                }
+                else if (hazardPosition.Y > ScreenHeight)
+                {
+                    _hazardPositions.RemoveAt(index);
                 }
             }
         }
@@ -620,7 +620,7 @@ namespace Logistics_Hell
                         HazardSize,
                         HazardSize),
                     _asteroidSource,
-                    Color.White);
+                    Color.Black);
             }
 
             _spriteBatch.Draw(
@@ -635,11 +635,17 @@ namespace Logistics_Hell
                 );
 
             string hud = "Health: " + _health;
+
+            _spriteBatch.Draw(
+                _pixel,
+                new Rectangle(0, 0, 520, 60),
+                new Color(120, 120, 120));
+
             _spriteBatch.DrawString(
                 _font,
                 hud,
-                new Vector2(20f, 18f),
-                Color.White
+                new Vector2(16f, 14f),
+                Color.Black
                 );
 
             Color statusColour = Color.White;
