@@ -14,7 +14,8 @@ namespace Logistics_Hell
 
         private Texture2D _pixel;
         private ScrollingBackground _myBackground;
-        private Texture2D _spriteSheet;
+        private Texture2D _playerTexture;
+        private Texture2D _hazardTexture;
         private SpriteFont _font;
 
         private SoundEffect _menuSound;
@@ -26,20 +27,13 @@ namespace Logistics_Hell
         private float _feedbackTimer;
         private float _animationTime;
 
-        private const string GameVersion = "Prototype 0.1.0";
+        private const string GameVersion = "Prototype 0.1.1";
         private const string CreditsText = "Assets: Ayrshire College FN8R 11 teaching assets";
 
-        private readonly Rectangle _asteroidSource =
-            new Rectangle(208, 0, 48, 48);
-        private readonly Rectangle _shipSource =
-            new Rectangle(0, 0, 96, 64);
-        private readonly Rectangle _podSource =
-            new Rectangle(96, 0, 48, 48);
-
-        private readonly List<GameItem> _asteroids =
+        /*private readonly List<GameItem> _asteroids =
             new List<GameItem>();
         private readonly List<GameItem> _pods =
-            new List<GameItem>();
+            new List<GameItem>();*/
 
         private enum GameState
         {
@@ -124,10 +118,11 @@ namespace Logistics_Hell
             _pixel.SetData(new[] { Color.White });
 
             _myBackground = new ScrollingBackground();
-            Texture2D background = Content.Load<Texture2D>("Textures/space_background");
+            Texture2D background = Content.Load<Texture2D>("Textures/road_background");
             _myBackground.Load(GraphicsDevice, background);
 
-            _spriteSheet = Content.Load<Texture2D>("Textures/space_rescue_sprites");
+            _playerTexture = Content.Load<Texture2D>("Textures/player_model");
+            _hazardTexture = Content.Load<Texture2D>("Textures/hazard_model");
 
             _menuSound = Content.Load<SoundEffect>("Sounds/menu_select");
             _collectSound = Content.Load<SoundEffect>("Sounds/collect");
@@ -150,33 +145,6 @@ namespace Logistics_Hell
             _playerPosition = new Vector2(220f, 800f);
 
             _hazardPositions.Clear();
-            _pods.Add(new GameItem(
-                new Vector2(420f, 700f),
-                _podSource,
-                PodSize,
-                PodSize
-                ));
-
-
-            _asteroids.Clear();
-            _asteroids.Add(new GameItem(
-                new Vector2(410f, 670f),
-                _asteroidSource,
-                HazardSize,
-                HazardSize
-                ));
-            _asteroids.Add(new GameItem(
-                new Vector2(420f, 700f),
-                _asteroidSource,
-                HazardSize,
-                HazardSize
-                ));
-            _asteroids.Add(new GameItem(
-                new Vector2(285f, 600f),
-                _asteroidSource,
-                HazardSize,
-                HazardSize
-                ));
 
             _health = 3;
             _feedbackMessage = string.Empty;
@@ -288,7 +256,7 @@ namespace Logistics_Hell
             HazardsSpawnerAndRemover(deltaTime);
 
             Rectangle playerBounds = GetPlayerBounds();
-            PodsHitBox(playerBounds);
+            /*PodsHitBox(playerBounds);*/
             HazardsHitBox(playerBounds);
 
             UpdateFeedback(deltaTime);
@@ -336,7 +304,7 @@ namespace Logistics_Hell
             {
                 _timeRemaining = 0f;
             }
-            */
+            
 
             // Game state check
             if (_pods.Count == 0)
@@ -344,8 +312,8 @@ namespace Logistics_Hell
                 _gameWon = true;
                 _gameState = GameState.GameOver;
 
-            }
-            else if (_health <= 0)
+            }*/
+            if (_health <= 0)
             {
                 _gameLose = true;
                 _gameState = GameState.GameOver;
@@ -363,23 +331,23 @@ namespace Logistics_Hell
                 );
         }
 
-        private Rectangle PodsHitBox(Rectangle shipBounds)
-        {
-            // The pod hit box and hit detecion
-            for (int index = _pods.Count - 1;
-                 index >= 0;
-                 index--)
-            {
-                if (shipBounds.Intersects(_pods[index].Bounds))
-                {
-                    _collectSound.Play();
-                    ShowFeedback("Item collected", Color.LimeGreen);
-                    _pods.RemoveAt(index);
-                }
-            }
+        /* private Rectangle PodsHitBox(Rectangle shipBounds)
+         {
+             // The pod hit box and hit detecion
+             for (int index = _pods.Count - 1;
+                  index >= 0;
+                  index--)
+             {
+                 if (shipBounds.Intersects(_pods[index].Bounds))
+                 {
+                     _collectSound.Play();
+                     ShowFeedback("Item collected", Color.LimeGreen);
+                     _pods.RemoveAt(index);
+                 }
+             }
 
-            return shipBounds;
-        }
+             return shipBounds;
+         }*/
 
         private void HazardsHitBox(Rectangle shipBounds)
         {
@@ -456,12 +424,17 @@ namespace Logistics_Hell
             _spriteBatch.DrawString(
                 _font,
                 "Press ENTER to start",
-                new Vector2(ScreenWidth / 7f, 240f),
+                new Vector2(ScreenWidth / 4f, 240f),
                 Color.LimeGreen);
             _spriteBatch.DrawString(
                 _font,
-                "Move: WASD or arrow keys | Pause: P",
+                "| Move: WASD or arrow keys |",
                 new Vector2(ScreenWidth / 7f, 270f),
+                Color.LightGray);
+            _spriteBatch.DrawString(
+                _font,
+                "| Pause: P |",
+                new Vector2(ScreenWidth / 3f, 300f),
                 Color.LightGray);
             _spriteBatch.DrawString(
                 _font,
@@ -511,7 +484,7 @@ namespace Logistics_Hell
         private void DrawGameOverOverlay()
         {
             string heading = _gameWon
-                ? "ALL PODS RESCUED"
+                ? "MISSION COMPLETED"
                 : "MISSION FAILED";
 
             DrawOverlay(
@@ -607,30 +580,25 @@ namespace Logistics_Hell
                 _spriteBatch,
                 Color.White);
 
-            DrawItem(_pods);
-            DrawItem(_asteroids);
-
-            foreach (Vector2 asteroidPosition in _hazardPositions)
+            foreach (Vector2 hazardPosition in _hazardPositions)
             {
                 _spriteBatch.Draw(
-                    _spriteSheet,
+                    _hazardTexture,
                     new Rectangle(
-                        (int)asteroidPosition.X,
-                        (int)asteroidPosition.Y,
+                        (int)hazardPosition.X,
+                        (int)hazardPosition.Y,
                         HazardSize,
                         HazardSize),
-                    _asteroidSource,
-                    Color.Black);
+                    Color.White);
             }
 
             _spriteBatch.Draw(
-                _spriteSheet,
+                _playerTexture,
                 new Rectangle(
                     (int)_playerPosition.X,
                     (int)_playerPosition.Y,
                     PlayerWidth,
                     PlayerHeight),
-                _shipSource,
                 Color.White
                 );
 
@@ -651,7 +619,7 @@ namespace Logistics_Hell
             Color statusColour = Color.White;
         }
 
-        private void DrawItem(List<GameItem> items)
+       /* private void DrawItem(List<GameItem> items)
         {
             foreach (GameItem item in items)
             {
@@ -662,6 +630,6 @@ namespace Logistics_Hell
                     Color.White
                     );
             }
-        }
+        }*/
     }
 }

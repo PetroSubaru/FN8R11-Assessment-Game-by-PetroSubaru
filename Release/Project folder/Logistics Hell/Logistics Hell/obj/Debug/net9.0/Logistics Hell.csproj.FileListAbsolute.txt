@@ -39,8 +39,6 @@ C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-A
 C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Sounds\collect.xnb
 C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Sounds\damage.xnb
 C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Sounds\menu_select.xnb
-C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Textures\space_background.xnb
-C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Textures\space_rescue_sprites.xnb
 D:\VS CODE\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Fonts\HudFont.xnb
 D:\VS CODE\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Sounds\collect.xnb
 D:\VS CODE\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Sounds\damage.xnb
@@ -85,3 +83,6 @@ D:\VS CODE\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistic
 D:\VS CODE\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\obj\Debug\net9.0\Logistics Hell.pdb
 D:\VS CODE\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\obj\Debug\net9.0\Logistics Hell.genruntimeconfig.cache
 D:\VS CODE\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project folder\Logistics Hell\Logistics Hell\obj\Debug\net9.0\ref\Logistics Hell.dll
+C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project Folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Textures\hazard_model.xnb
+C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project Folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Textures\player_model.xnb
+C:\Users\A0210177\!Work\Games-Programing\Development\GitHub-Repositorys\FN8R11-Assessment-Game-by-PetroSubaru\Release\Project Folder\Logistics Hell\Logistics Hell\bin\Debug\net9.0\Content\Textures\road_background.xnb

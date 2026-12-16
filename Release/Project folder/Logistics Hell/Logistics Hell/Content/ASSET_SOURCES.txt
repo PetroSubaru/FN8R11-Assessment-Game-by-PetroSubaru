@@ -1,19 +1,28 @@
+Files
+-----
+road_background.png
+Creator: Zakhar Sukovoi
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
+
+hazard_model.png
+Creator: Zakhar Sukovoi
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
+
+player_model.png
+Creator: Zakhar Sukovoi
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
+
 FN8R 11 Games Programming - Week 7 Asset Sources
+==================================================
 
-space_background.png
-Creator: Gordon Stirling
-Source: Supplied directly with the Week 7 learning materials.
-Permission: May be used and modified for this course.
-Modifications to supplied version: None.
-No external source or third-party artwork was used.
-
-space_rescue_sprites.png
-Creator: Gordon Stirling
-Source: Supplied directly with the Week 7 learning materials.
-Permission: May be used and modified for this course.
-Modifications to supplied version: None.
-No external source or third-party artwork was used.
-
+Files
+-----
 HudFont.spritefont
 Creator: Gordon Stirling
 Source: Supplied directly with the Week 7 learning materials.
@@ -21,7 +30,8 @@ Permission: May be used and modified for this course.
 Modifications to supplied version: None.
 Font reference: Arial, a system font installed on the campus Windows computers.
 
-Permitted use
+Source and permission
+---------------------
 These files may be copied, modified and redistributed for Ayrshire College
 teaching, student practice and assessment preparation.
 

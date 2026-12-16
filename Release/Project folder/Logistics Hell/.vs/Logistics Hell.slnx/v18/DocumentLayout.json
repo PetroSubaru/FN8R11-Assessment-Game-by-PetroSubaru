@@ -11,6 +11,10 @@
       "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\content\\scrollingbackground.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|c:\\users\\a0210177\\!work\\games-programing\\development\\github-repositorys\\fn8r11-assessment-game-by-petrosubaru\\release\\project folder\\logistics hell\\logistics hell\\content\\asset_sources.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\content\\asset_sources.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|c:\\users\\a0210177\\!work\\games-programing\\development\\github-repositorys\\fn8r11-assessment-game-by-petrosubaru\\release\\project folder\\logistics hell\\logistics hell\\content\\gameitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\content\\gameitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
@@ -32,7 +36,7 @@
               "RelativeDocumentMoniker": "Logistics Hell\\Game1.cs",
               "ToolTip": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Game1.cs",
               "RelativeToolTip": "Logistics Hell\\Game1.cs",
-              "ViewState": "AgIAAJABAAAAAAAAAAAwwFkAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAMoBAAAAAAAAAAAcwL8BAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T10:34:03.123Z",
               "IsPinned": true,
@@ -44,6 +48,19 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ASSET_SOURCES.txt",
+              "DocumentMoniker": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\ASSET_SOURCES.txt",
+              "RelativeDocumentMoniker": "Logistics Hell\\Content\\ASSET_SOURCES.txt",
+              "ToolTip": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\ASSET_SOURCES.txt",
+              "RelativeToolTip": "Logistics Hell\\Content\\ASSET_SOURCES.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-12-16T12:57:32.718Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
               "Title": "ScrollingBackground.cs",
               "DocumentMoniker": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\ScrollingBackground.cs",
@@ -52,11 +69,12 @@
               "RelativeToolTip": "Logistics Hell\\Content\\ScrollingBackground.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T20:52:55.763Z"
+              "WhenOpened": "2026-12-11T20:52:55.763Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "GameItem.cs",
               "DocumentMoniker": "C:\\Users\\A0210177\\!Work\\Games-Programing\\Development\\GitHub-Repositorys\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\GameItem.cs",
               "RelativeDocumentMoniker": "Logistics Hell\\Content\\GameItem.cs",
@@ -64,7 +82,8 @@
               "RelativeToolTip": "Logistics Hell\\Content\\GameItem.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T10:34:45.582Z"
+              "WhenOpened": "2026-12-03T10:34:45.582Z",
+              "EditorCaption": ""
             }
           ]
         }

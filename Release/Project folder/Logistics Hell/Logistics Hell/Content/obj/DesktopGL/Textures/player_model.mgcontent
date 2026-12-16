@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Textures/space_rescue_sprites.png</SourceFile>
-  <SourceTime>2026-12-14T09:55:17.4453013+00:00</SourceTime>
-  <DestFile>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/bin/DesktopGL/Content/Textures/space_rescue_sprites.xnb</DestFile>
-  <DestTime>2026-12-14T09:56:47.7589312+00:00</DestTime>
+  <SourceFile>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Textures/player_model.png</SourceFile>
+  <SourceTime>2026-12-16T12:55:13.1168782+00:00</SourceTime>
+  <DestFile>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/bin/DesktopGL/Textures/player_model.xnb</DestFile>
+  <DestTime>2026-12-16T12:58:33.2694528+00:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-08-14T22:50:10+01:00</ImporterTime>
   <Processor>TextureProcessor</Processor>
