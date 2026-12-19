@@ -55,6 +55,19 @@
 /processorParam:Version=3.8.5.1
 /build:Textures/hazard_model.png
 
+#begin Textures/logistics_hell_sprite_sheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Textures/logistics_hell_sprite_sheet.png
+
 #begin Textures/player_model.png
 /importer:TextureImporter
 /processor:TextureProcessor

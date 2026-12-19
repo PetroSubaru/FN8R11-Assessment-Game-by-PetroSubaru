@@ -14,8 +14,7 @@ namespace Logistics_Hell
 
         private Texture2D _pixel;
         private ScrollingBackground _myBackground;
-        private Texture2D _playerTexture;
-        private Texture2D _hazardTexture;
+        private Texture2D _spriteSheet;
         private SpriteFont _font;
 
         private SoundEffect _menuSound;
@@ -27,7 +26,14 @@ namespace Logistics_Hell
         private float _feedbackTimer;
         private float _animationTime;
 
-        private const string GameVersion = "Prototype 0.1.1";
+        private readonly Rectangle _hazardSource =
+            new Rectangle(0, 0, 60, 60);
+        private readonly Rectangle _playerSource =
+            new Rectangle(61, 0, 40, 60);
+        private readonly Rectangle _finishLaneSource =
+            new Rectangle(0, 61, 352, 20);
+
+        private const string GameVersion = "Prototype 0.1.2";
         private const string CreditsText = "Assets: Ayrshire College FN8R 11 teaching assets";
 
         /*private readonly List<GameItem> _asteroids =
@@ -121,8 +127,7 @@ namespace Logistics_Hell
             Texture2D background = Content.Load<Texture2D>("Textures/road_background");
             _myBackground.Load(GraphicsDevice, background);
 
-            _playerTexture = Content.Load<Texture2D>("Textures/player_model");
-            _hazardTexture = Content.Load<Texture2D>("Textures/hazard_model");
+            _spriteSheet = Content.Load<Texture2D>("Textures/logistics_hell_sprite_sheet");
 
             _menuSound = Content.Load<SoundEffect>("Sounds/menu_select");
             _collectSound = Content.Load<SoundEffect>("Sounds/collect");
@@ -583,22 +588,24 @@ namespace Logistics_Hell
             foreach (Vector2 hazardPosition in _hazardPositions)
             {
                 _spriteBatch.Draw(
-                    _hazardTexture,
+                    _spriteSheet,
                     new Rectangle(
                         (int)hazardPosition.X,
                         (int)hazardPosition.Y,
                         HazardSize,
                         HazardSize),
+                    _hazardSource,
                     Color.White);
             }
 
             _spriteBatch.Draw(
-                _playerTexture,
+                _spriteSheet,
                 new Rectangle(
                     (int)_playerPosition.X,
                     (int)_playerPosition.Y,
                     PlayerWidth,
                     PlayerHeight),
+                _playerSource,
                 Color.White
                 );
 

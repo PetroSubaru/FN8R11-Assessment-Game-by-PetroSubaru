@@ -4,15 +4,17 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
-    <File>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Fonts/HudFont.spritefont</File>
-    <File>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Sounds/collect.wav</File>
-    <File>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Sounds/damage.wav</File>
-    <File>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Sounds/menu_select.wav</File>
-    <File>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Textures/hazard_model.png</File>
-    <File>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Textures/player_model.png</File>
-    <File>C:/Users/A0210177/!Work/Games-Programing/Development/GitHub-Repositorys/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project Folder/Logistics Hell/Logistics Hell/Content/Textures/road_background.png</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Fonts/HudFont.spritefont</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Sounds/collect.wav</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Sounds/damage.wav</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Sounds/menu_select.wav</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Textures/hazard_model.png</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Textures/logistics_hell_sprite_sheet.png</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Textures/player_model.png</File>
+    <File>D:/VS CODE/FN8R11-Assessment-Game-by-PetroSubaru/Release/Project folder/Logistics Hell/Logistics Hell/Content/Textures/road_background.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
