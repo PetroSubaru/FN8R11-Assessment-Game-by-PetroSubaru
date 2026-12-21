@@ -63,7 +63,7 @@ namespace Logistics_Hell
         private bool _gameWon = false;
         private bool _gameLose = false;
         private float _timeRemaining;
-        private const float RemainingTime = 1f;
+        private const float RemainingTime = 60f;
 
         private const int PlayerWidth = 40;
         private const int PlayerHeight = 60;
