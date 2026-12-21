@@ -371,7 +371,7 @@ namespace Logistics_Hell
                 {
                     _health--;
                     _damageSound.Play();
-                    ShowFeedback("Hull damagel: -1 health", Color.OrangeRed);
+                    ShowFeedback("Hull damage: -1 health", Color.OrangeRed);
                     _hazardPositions.RemoveAt(index);
                 }
                 else if (hazardPosition.Y > ScreenHeight)
@@ -535,7 +535,7 @@ namespace Logistics_Hell
                 direction.Y += 1f;
             }
 
-            /* If the ship is moving and is not in a stationary state,
+            /* If the player is moving and is not in a stationary state,
             the direction vector remains the same provided it is moving 
             in any direction, including diagonally */
             if (direction != Vector2.Zero)
