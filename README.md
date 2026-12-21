@@ -77,8 +77,8 @@ _myBackground.Draw(
     Color.White);
 _myBackground.Update(deltaTime * BackgroundSpeed); - Inside of `UpdatePlaying` background moves at a speed equal to the specified `BackgroundSpeed` multiplied by `deltaTime`, so that its movement is independent of the number of frames in the game
 
-[Open the main game source file](Release/Project%20folder/Logistics%20Hell/Logistics%20Hell/Game1.cs)
-[Open the scrolling background source file](Release/Project%20folder/Logistics%20Hell/Logistics%20Hell/Content/ScrollingBackground.cs)
+[Open the main game source file](Logistics%20Hell/Logistics%20Hell/Game1.cs)
+[Open the scrolling background source file](Logistics%20Hell/Logistics%20Hell/Content/ScrollingBackground.cs)
 
 ### Starting state
 The player starts in the centre at the bottom of the screen;
