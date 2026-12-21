@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Logistics Hell")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c67cef267fb2f7a8edc97c4e9ad672c61a867a65")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+71f452be4f85e17d804906067ff275c301afa53d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Logistics Hell")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Logistics Hell")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

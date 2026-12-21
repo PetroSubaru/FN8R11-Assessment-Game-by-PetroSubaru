@@ -6,20 +6,16 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|d:\\vs code\\fn8r11-assessment-game-by-petrosubaru\\release\\project folder\\logistics hell\\logistics hell\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|d:\\vs code\\fn8r11-assessment-game-by-petrosubaru\\release\\project folder\\logistics hell\\logistics hell\\content\\asset_sources.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\content\\asset_sources.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|d:\\vs code\\fn8r11-assessment-game-by-petrosubaru\\release\\project folder\\logistics hell\\logistics hell\\content\\gameitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\content\\gameitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|d:\\vs code\\fn8r11-assessment-game-by-petrosubaru\\release\\project folder\\logistics hell\\logistics hell\\content\\scrollingbackground.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\content\\scrollingbackground.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|d:\\vs code\\fn8r11-assessment-game-by-petrosubaru\\release\\project folder\\logistics hell\\logistics hell\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1411E569-E99D-721D-1D73-1F4BCB122F91}|Logistics Hell\\Logistics Hell.csproj|solutionrelative:logistics hell\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -37,13 +33,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Game1.cs",
               "DocumentMoniker": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Game1.cs",
               "RelativeDocumentMoniker": "Logistics Hell\\Game1.cs",
-              "ToolTip": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Game1.cs*",
-              "RelativeToolTip": "Logistics Hell\\Game1.cs*",
-              "ViewState": "AgIAADEAAAAAAAAAAAAAwEIAAAAAAAAAAAAAAA==",
+              "ToolTip": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Game1.cs",
+              "RelativeToolTip": "Logistics Hell\\Game1.cs",
+              "ViewState": "AgIAAPMAAAAAAAAAAAASwPwAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-20T22:22:39.25Z",
               "EditorCaption": "",
@@ -57,7 +53,7 @@
               "RelativeDocumentMoniker": "..\\..\\..\\README.md",
               "ToolTip": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\README.md",
               "RelativeToolTip": "..\\..\\..\\README.md",
-              "ViewState": "AgIAAFAAAAAAAAAAAAAAAG8AAAACAAAAAAAAAA==",
+              "ViewState": "AgIAAL0AAAAAAAAAAAAQwNsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
               "WhenOpened": "2026-12-19T18:44:41.686Z",
               "EditorCaption": "",
@@ -65,20 +61,21 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "ASSET_SOURCES.txt",
               "DocumentMoniker": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\ASSET_SOURCES.txt",
               "RelativeDocumentMoniker": "Logistics Hell\\Content\\ASSET_SOURCES.txt",
               "ToolTip": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\ASSET_SOURCES.txt",
               "RelativeToolTip": "Logistics Hell\\Content\\ASSET_SOURCES.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
               "WhenOpened": "2026-12-16T12:57:32.718Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "ScrollingBackground.cs",
               "DocumentMoniker": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\ScrollingBackground.cs",
               "RelativeDocumentMoniker": "Logistics Hell\\Content\\ScrollingBackground.cs",
@@ -87,19 +84,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-11T20:52:55.763Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "GameItem.cs",
-              "DocumentMoniker": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\GameItem.cs",
-              "RelativeDocumentMoniker": "Logistics Hell\\Content\\GameItem.cs",
-              "ToolTip": "D:\\VS CODE\\FN8R11-Assessment-Game-by-PetroSubaru\\Release\\Project folder\\Logistics Hell\\Logistics Hell\\Content\\GameItem.cs",
-              "RelativeToolTip": "Logistics Hell\\Content\\GameItem.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T10:34:45.582Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

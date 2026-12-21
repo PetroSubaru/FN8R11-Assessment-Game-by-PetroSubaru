@@ -18,6 +18,12 @@ Permission: May be used and modified for this course.
 Modifications to supplied version: None.
 No external source or third-party artwork was used.
 
+logistics_hell_sprite_sheet.png
+Creator: Zakhar Sukovoi
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
+
 FN8R 11 Games Programming - Week 7 Asset Sources
 ==================================================
 

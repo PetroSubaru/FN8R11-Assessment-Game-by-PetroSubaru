@@ -2,53 +2,50 @@
 
 ## Game Overview
 
-<!-- Project choice, summary, objective and rules -->
-67
--- Chosen route --
-Other
+# Logistics Hell
+
+### Chosen route
+Approved original concept
 Core objective:
 Remain alive while hazards move through the play area and reach the finish.
 Necessary parts of code:
 Hazard list, movement loops, hazard spawning, health, finish lane, finish lane spawn timer.
 
--- Working title --
-# Logistics Hell
-
--- Why scope is achievable --
+### Why scope is achievable
 I am familiar with all the programming principles required to create this game.
 I already have some ready-made code snippets that just need to be adapted to suit my idea.
-The only mechanic I need to try and implement myself is the movement of the background.
 
--- Game Test --
-The player must avoid the dangerous and enemies to reach finish before player health reaches zero,
-which is reduced by collision with objects.
+### Game Test
+The player must control unmanned ground vehicle and avoid the hazards(czech hedgehogs) to reach finish lane before players health reaches zero,
+which is reduced by collision with objects(hazards).
 Once the player has lost all their health, the game will end with message "Mission failed!" and restart button.
-The player will see "Mission complete!" message and will be able to restart the game.
+When the player reached the finish line, he will see "Mission complete!" message and will be able to restart the game.
 
 ## Controls
 
-<!-- Every player input and its action -->
-
-W or Up Arrow - Move up
-S or Down Arrow - Move down
-A or Left Arrow - Move left
-D or Right Arrow - Move right
-R - Restart after the game ends
-P - Pause game
-Enter - Start game or go to title screen after winning
-Esc - Exit from the game.
+- W or Up Arrow - Move up
+- S or Down Arrow - Move down
+- A or Left Arrow - Move left
+- D or Right Arrow - Move right
+- R - Restart after the game ends
+- P - Pause and resume game
+- Enter - Start game or go to title screen after win or lose
+- Esc - Exit from the game.
 
 ## Design
 
-<!-- Embedded game layout and sample graphics -->
-
-![Game design exapmle](Design/main-game-layout)
+![Game design exapmle](Design/main-game-layout.png)
 
 In the centre of the screen is a road along which the player will move uphill.
 The player’s movement area is highlighted in red at the bottom of the screen.
-Hazards and collectable items move towards the player from above.
+Hazards and collectable items(Cuted from final current version of the game) move towards the player from above.
 On the left-hand side of the screen is a decorative forest.
-On the right-hand side is a field. 
+On the right-hand side is a field.
+
+### Sample Graphics
+| Player model | Hazard model | Background | Sprite Sheet |
+|---|---|---|---|
+| ![Player model](Design/Textures/player_model.png) | ![Hazard model](Design/Textures/hazard_model.png) | ![Background](Design/Textures/road_background.png) | ![Sprite Sheet](Design/Textures/logistics_hell_sprite_sheet.png) |
 
 ## How to Run
 
@@ -56,20 +53,32 @@ On the right-hand side is a field.
 
 ## Technical Evidence
 
-<!-- Good practice, data structure, control structure, operator and graphics manipulation with source links -->
-
 ### Good Coding Practice
-I will ensure my code is readable, use meaningful names, and add indentation,
+I ensured my code is readable, use meaningful names, and add indentation,
 avoiding writing large chunks of code on a single line.
-I will also include informative comments, declare variables and constants at the start.
+I also left informative comments, declare variables and constants at the start.
 
 ### Data Structure
-I will use two lists. One hazards list with one movement speed, the other for hazards with a different speed,
-and the array to store collectable items, as there will only be three of them
+I used one hazards list with one movement speed. I use it to add and remove hazards.
 
 ### Control Structure
-if / else – I’ll use these for control and to check the game’s state; Generating a dynamic background;
-foreach – I’ll use this to generate hazards and collectible items.
+if / else – I used these for control and to check the game’s state.
+foreach – Draw hazards.
+while — Generation hazards using SpawnHazard().
+for - Moving hazards and removing them when they go off-screen
+
+### Operator
+== - Used to check the timer before creating the finish line.
+<= - Check the player’s health.
+
+### Graphics manipulation
+_myBackground.Draw(
+    _spriteBatch,       - It is used to draw the background.
+    Color.White);
+_myBackground.Update(deltaTime * BackgroundSpeed); - Inside of `UpdatePlaying` background moves at a speed equal to the specified `BackgroundSpeed` multiplied by `deltaTime`, so that its movement is independent of the number of frames in the game
+
+[Open the main game source file](Release/Project%20folder/Logistics%20Hell/Logistics%20Hell/Game1.cs)
+[Open the scrolling background source file](Release/Project%20folder/Logistics%20Hell/Logistics%20Hell/Content/ScrollingBackground.cs)
 
 ### Starting state
 The player starts in the centre at the bottom of the screen;
@@ -79,24 +88,34 @@ At the start player has 3 / 3 healh points.
 Normal rules: If a player bumps into moving hazard, they will lose 1 health point.
 
 Success condition:
-if(_supplyDelivered = true)
-{
-_gameWin = true
-}
+if (playerBounds.Intersects(finishBounds))
+    {
+        _gameWon = true;
+        _gameState = GameState.GameOver;
+    }
 
 Failure condition:
-else if(_health == 0)
-{
-_gameLose = true
-}
-![Game design exapmle](Evidence/Testing S/main-game-layout)
+if (_health <= 0)
+    {
+        _gameLose = true;
+        _gameState = GameState.GameOver;
+    }
+
 Rule priority: A winning condition is a priority.
 
-Restart: PlayerStartPosition, _healh = 3, _gameWin = false, _gameLose = false, _supplyDelivered = false
+Restart:
+_playerPosition = new Vector2(220f, 800f);
+_finishPosition = new Vector2(89f, -20f);
+_hazardPositions.Clear();
+_health = 3;
+_feedbackMessage = string.Empty;
+_feedbackTimer = 0f;
+_gameWon = false;
+_gameLose = false;
+_spawnTimer = 0f;
+_timeRemaining = RemainingTime;
 
 ## Screenshots
-
-<!-- Embedded evidence of working gameplay and result states -->
 
 | Movement boundaries | Hazard collision | Winning condition | Checking the pause state | Losing condition | Restart check |
 |---|---|---|---|---|---|
@@ -104,11 +123,11 @@ Restart: PlayerStartPosition, _healh = 3, _gameWin = false, _gameLose = false, _
 
 ## Development and Problem Solving
 
-<!-- Important stages, issues, decisions and solutions -->
+The only mechanic I had to implement myself was the background movement. 
+The official MonoGame documentation helped me with this. 
+I adapted the code and integrated it into my game, and created a separate texture for the looping background.
 
 ## Testing
-
-<!-- Expected and actual results, defects, repairs and retesting -->
 
 | Test | Action | Expected Result | Actual Result | Repair and Retest |
 |---|---|---|---|---|
@@ -121,13 +140,77 @@ Restart: PlayerStartPosition, _healh = 3, _gameWin = false, _gameLose = false, _
 
 ## Evaluation
 
-<!-- Issues overcome, improvements, future recommendations and lessons learned -->
+### Issues overcome
+The main challenge in developing the game was creating an endless moving road. 
+MonoGame’s official documentation helped me solve this problem. 
+I adapted the example provided in the documentation for my game and added a road texture I had created myself.
+I also tried to create a separate spawner for the finish line. 
+In the end, I implemented the home straight using a timer and by moving a single object.
+
+### Improvements
+However, I don’t consider the game to be fully complete, but this is a minimal working version. 
+I would improve the readability of the code and work more on the difficulty balance, as the game is currently quite easy to complete.
+
+### Future recommendations
+In the future, I would add additional hazards, such as mines that are smaller than the current ones and destroyed vehicles that are twice as large.
+In addition, I’d improve the interface, replace the HP display with heart icons, add collectable items (extra health) and supply crates as an optional challenge that unlocks an Easter egg.
+
+### Lessons learned
+I learnt a great deal, such as how to use lists of items, the difference between ‘for’, ‘foreach’ and ‘while’, and the importance of using ‘deltaTime’.
+My programming skills and understanding of code have improved, particularly after completing my own project.
+The most important skill I have learnt whilst working on this project is the ability to realistically assess the scope of a project in relation to my own programming skills and the amount of time available. 
+I will now be able to better gauge my own capabilities, and to plan and adjust the development of any given project more effectively.
 
 ## Sources and Attribution
+road_background.png, hazard_model.png, player_model.png, logistics_hell_sprite_sheet.png
+Creator: Zakhar Sukovoi
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
 
-<!-- Lecturer-provided, researched and original code; all asset creators and licences -->
+FN8R 11 Games Programming - Week 7 Asset Sources
+==================================================
+Files
+-----
+HudFont.spritefont
+Creator: Gordon Stirling
+Source: Supplied directly with the Week 7 learning materials.
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+Font reference: Arial, a system font installed on the campus Windows computers.
+
+Source and permission
+---------------------
+These files may be copied, modified and redistributed for Ayrshire College
+teaching, student practice and assessment preparation.
+
+FN8R 11 Games Programming - Week 12 Sound Assets
+==================================================
+Files
+-----
+menu_select.wav - short interface confirmation sound
+collect.wav     - ascending collectible sound
+damage.wav      - descending damage sound
+
+Source and permission
+---------------------
+These original sound effects were generated procedurally for the Ayrshire College
+FN8R 11 Games Programming teaching materials. They do not contain recordings or
+samples taken from an external source.
+
+Students may use and adapt these files in class exercises and in their FN8R 11
+assessment game. If they are used in an assessment project, the README credits or
+asset table should identify them as "Ayrshire College FN8R 11 teaching assets".
+
+The filenames may be changed after they have been added to the MonoGame Content
+Pipeline, but the project README should still record the original source.
+
+
+I used and adapted code from the teaching materials and challenges for weeks 7, 8, 9, 10 and 12.
+I used them to implement player movement, graphics, obstacle generation, collisions, game states and sound effects.
 
 [MonoGame documentation. How To Make Scrolling Background](https://docs.monogame.net/articles/getting_to_know/howto/graphics/HowTo_Make_Scrolling_Background.html) 
+[How to link to a file with spaces in the filename in github README.md](https://stackoverflow.com/questions/47050129/how-to-link-to-a-file-with-spaces-in-the-filename-in-github-readme-md) 
 
 ## Release and Known Issues
 
