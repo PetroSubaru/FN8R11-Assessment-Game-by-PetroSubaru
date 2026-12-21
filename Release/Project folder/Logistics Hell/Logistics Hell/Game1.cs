@@ -31,15 +31,10 @@ namespace Logistics_Hell
         private readonly Rectangle _playerSource =
             new Rectangle(61, 0, 40, 60);
         private readonly Rectangle _finishLaneSource =
-            new Rectangle(0, 61, 352, 20);
+            new Rectangle(0, 60, 352, 20);
 
-        private const string GameVersion = "Prototype 0.1.2";
+        private const string GameVersion = "Prototype 0.1.3";
         private const string CreditsText = "Assets: Ayrshire College FN8R 11 teaching assets";
-
-        /*private readonly List<GameItem> _asteroids =
-            new List<GameItem>();
-        private readonly List<GameItem> _pods =
-            new List<GameItem>();*/
 
         private enum GameState
         {
@@ -61,12 +56,14 @@ namespace Logistics_Hell
         private const int ScreenWidth = 520;
         private const int ScreenHeight = 920;
         private const int HazardSize = 60;
-        private const int PodSize = 48;
 
         private Vector2 _playerPosition;
+        private Vector2 _finishPosition;
         private int _health;
         private bool _gameWon = false;
         private bool _gameLose = false;
+        private float _timeRemaining;
+        private const float RemainingTime = 1f;
 
         private const int PlayerWidth = 40;
         private const int PlayerHeight = 60;
@@ -79,7 +76,7 @@ namespace Logistics_Hell
         private const float BackgroundSpeed = 200f;
 
 
-        // Enemyes
+        // Hazards spawn points
         private readonly float[] _laneXPositions =
         {
             85f,
@@ -94,7 +91,7 @@ namespace Logistics_Hell
         private const float SpawnInterval = 0.8f;
         private float _spawnTimer = 0f;
         private readonly List<Vector2> _hazardPositions =
-    new List<Vector2>();
+             new List<Vector2>();
 
         private KeyboardState _previousKeyboard;
 
@@ -148,6 +145,7 @@ namespace Logistics_Hell
         private void ResetGame()
         {
             _playerPosition = new Vector2(220f, 800f);
+            _finishPosition = new Vector2(89f, -20f);
 
             _hazardPositions.Clear();
 
@@ -156,6 +154,8 @@ namespace Logistics_Hell
             _feedbackTimer = 0f;
             _gameWon = false;
             _gameLose = false;
+            _spawnTimer = 0f;
+            _timeRemaining = RemainingTime;
             _previousKeyboard = Keyboard.GetState();
 
         }
@@ -261,7 +261,7 @@ namespace Logistics_Hell
             HazardsSpawnerAndRemover(deltaTime);
 
             Rectangle playerBounds = GetPlayerBounds();
-            /*PodsHitBox(playerBounds);*/
+            FinishLaneHitBox(playerBounds);
             HazardsHitBox(playerBounds);
 
             UpdateFeedback(deltaTime);
@@ -287,12 +287,17 @@ namespace Logistics_Hell
                 _hazardPositions[index] = position;
             }
 
+            if (_timeRemaining == 0)
+            {
+                _finishPosition.Y += HazardSpeed * deltaTime;
+            }
+
             for (int index = _hazardPositions.Count - 1;
                 index >= 0;
                 index--)
             {
 
-                //Сheck whether the asteroid has moved off-screen before removing it
+                //Сheck whether the hazard has moved off-screen before removing it
                 if (_hazardPositions[index].Y > ScreenHeight)
                 {
                     _hazardPositions.RemoveAt(index);
@@ -302,22 +307,14 @@ namespace Logistics_Hell
 
         private void UpdateTimerAndResult(float deltaTime)
         {
-            /*
+
             // Timer
             _timeRemaining -= deltaTime;
             if (_timeRemaining < 0f)
             {
                 _timeRemaining = 0f;
             }
-            
 
-            // Game state check
-            if (_pods.Count == 0)
-            {
-                _gameWon = true;
-                _gameState = GameState.GameOver;
-
-            }*/
             if (_health <= 0)
             {
                 _gameLose = true;
@@ -327,7 +324,7 @@ namespace Logistics_Hell
 
         private Rectangle GetPlayerBounds()
         {
-            // The ship hit box
+            // The Player hit box
             return new Rectangle(
                 (int)_playerPosition.X,
                 (int)_playerPosition.Y,
@@ -336,27 +333,27 @@ namespace Logistics_Hell
                 );
         }
 
-        /* private Rectangle PodsHitBox(Rectangle shipBounds)
-         {
-             // The pod hit box and hit detecion
-             for (int index = _pods.Count - 1;
-                  index >= 0;
-                  index--)
-             {
-                 if (shipBounds.Intersects(_pods[index].Bounds))
-                 {
-                     _collectSound.Play();
-                     ShowFeedback("Item collected", Color.LimeGreen);
-                     _pods.RemoveAt(index);
-                 }
-             }
+        private void FinishLaneHitBox(Rectangle playerBounds)
+        {
+            // The finish lane hit box and hit detecion
+            Rectangle finishBounds = new Rectangle(
+               (int)_finishPosition.X,
+               (int)_finishPosition.Y,
+               352,
+               10
+               );
 
-             return shipBounds;
-         }*/
+            if (playerBounds.Intersects(finishBounds))
+            {
+                _collectSound.Play();
+                _gameWon = true;
+                _gameState = GameState.GameOver;
+            }
+        }
 
         private void HazardsHitBox(Rectangle shipBounds)
         {
-            // The asteroid hit box and hit detecion
+            // The hazards hit box and hit detecion
             for (int index = _hazardPositions.Count - 1;
                  index >= 0;
                  index--)
@@ -368,7 +365,7 @@ namespace Logistics_Hell
                     (int)hazardPosition.Y,
                     HazardSize,
                     HazardSize
- );
+                    );
 
                 if ((shipBounds.Intersects(hazardBounds)) && _health > 0)
                 {
@@ -411,7 +408,7 @@ namespace Logistics_Hell
 
         private void DrawTitleScreen()
         {
-            string title = "Logistic Hell";
+            string title = "Logistics Hell";
             Vector2 titleSize = _font.MeasureString(title);
             float scale = 1f + (float)Math.Sin(_animationTime * 4f) * 0.05f;
 
@@ -585,6 +582,17 @@ namespace Logistics_Hell
                 _spriteBatch,
                 Color.White);
 
+            _spriteBatch.Draw(
+                _spriteSheet,
+                new Rectangle(
+                    (int)_finishPosition.X,
+                    (int)_finishPosition.Y,
+                    353,
+                    20),
+                _finishLaneSource,
+                Color.White
+                );
+
             foreach (Vector2 hazardPosition in _hazardPositions)
             {
                 _spriteBatch.Draw(
@@ -622,21 +630,6 @@ namespace Logistics_Hell
                 new Vector2(16f, 14f),
                 Color.Black
                 );
-
-            Color statusColour = Color.White;
         }
-
-       /* private void DrawItem(List<GameItem> items)
-        {
-            foreach (GameItem item in items)
-            {
-                _spriteBatch.Draw(
-                    _spriteSheet,
-                    item.Bounds,
-                    item.SourceRectangle,
-                    Color.White
-                    );
-            }
-        }*/
     }
 }
