@@ -3,7 +3,7 @@
 ## Game Overview
 
 <!-- Project choice, summary, objective and rules -->
-
+67
 -- Chosen route --
 Other
 Core objective:
@@ -34,17 +34,21 @@ S or Down Arrow - Move down
 A or Left Arrow - Move left
 D or Right Arrow - Move right
 R - Restart after the game ends
+P - Pause game
+Enter - Start game or go to title screen after winning
 Esc - Exit from the game.
 
 ## Design
 
 <!-- Embedded game layout and sample graphics -->
 
-![In the centre of the screen is a road along which the player will move uphill.
+![Game design exapmle](Design/main-game-layout)
+
+In the centre of the screen is a road along which the player will move uphill.
 The player’s movement area is highlighted in red at the bottom of the screen.
 Hazards and collectable items move towards the player from above.
 On the left-hand side of the screen is a decorative forest.
-On the right-hand side is a field. ](Design\main-game-layout)
+On the right-hand side is a field. 
 
 ## How to Run
 
@@ -85,7 +89,7 @@ else if(_health == 0)
 {
 _gameLose = true
 }
-
+![Game design exapmle](Evidence/Testing S/main-game-layout)
 Rule priority: A winning condition is a priority.
 
 Restart: PlayerStartPosition, _healh = 3, _gameWin = false, _gameLose = false, _supplyDelivered = false
@@ -93,6 +97,10 @@ Restart: PlayerStartPosition, _healh = 3, _gameWin = false, _gameLose = false, _
 ## Screenshots
 
 <!-- Embedded evidence of working gameplay and result states -->
+
+| Movement boundaries | Hazard collision | Winning condition | Checking the pause state | Losing condition | Restart check |
+|---|---|---|---|---|---|
+| ![Movement boundaries](Evidence/Testing_Screenshots/Test_Movement_boundaries.jpg) | ![Hazard collision](Evidence/Testing_Screenshots/Test_Hazard_collision.jpg) | ![Winning condition](Evidence/Testing_Screenshots/Test_Winning_condition.jpg) | ![Checking the pause state](Evidence/Testing_Screenshots/Test_Checking_the_pause_state.jpg) | ![Losing condition](Evidence/Testing_Screenshots/Test_Losing_condition.jpg) | ![Restart check](Evidence/Testing_Screenshots/Test_Restart_check.jpg) |
 
 ## Development and Problem Solving
 
@@ -102,6 +110,15 @@ Restart: PlayerStartPosition, _healh = 3, _gameWin = false, _gameLose = false, _
 
 <!-- Expected and actual results, defects, repairs and retesting -->
 
+| Test | Action | Expected Result | Actual Result | Repair and Retest |
+|---|---|---|---|---|
+| Movement boundaries | Hold D at the edge | Player remains in the movement zone | Passed | No repair required |
+| Hazard collision | Touch one hazard | Health - 1, confirming message appears | Passed | No repair required |
+| Winning condition | Reach the finish line | Game stops, message appears "Mission Complete" | Passed | No repair required |
+| Checking the pause state | Press P, press D, press P again | Game paused; movement is disabled; resume game | Passed | No repair required |
+| Losing condition | Crash into 3 objects, reducing HP to 0 | Health reaches 0, message appears "Mission Failed" | Passed | No repair required |
+| Restart check | Press R, after winning(losing) | Game restarts and resets to its initial values | Passed | No repair required |
+
 ## Evaluation
 
 <!-- Issues overcome, improvements, future recommendations and lessons learned -->
@@ -110,7 +127,7 @@ Restart: PlayerStartPosition, _healh = 3, _gameWin = false, _gameLose = false, _
 
 <!-- Lecturer-provided, researched and original code; all asset creators and licences -->
 
-[MonoGame documentation](https://docs.monogame.net/articles/getting_to_know/howto/graphics/HowTo_Make_Scrolling_Background.html) 
+[MonoGame documentation. How To Make Scrolling Background](https://docs.monogame.net/articles/getting_to_know/howto/graphics/HowTo_Make_Scrolling_Background.html) 
 
 ## Release and Known Issues
 
