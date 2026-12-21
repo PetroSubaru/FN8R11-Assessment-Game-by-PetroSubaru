@@ -49,7 +49,12 @@ On the right-hand side is a field.
 
 ## How to Run
 
-<!-- Source-project and release instructions -->
+There are currently two ways to run the game: 
+via the exe file from the archive(must be extracted), or via the Visual Studio project file.\
+
+[Visual Studio "Logistics Hell.slnx" file](Logistics%20Hell/Logistics%20Hell.slnx)
+
+[Archive with "Logistics Hell.exe" file](Release/Logistics_Hell_v0.1.3.zip)
 
 ## Technical Evidence
 
@@ -78,6 +83,7 @@ _myBackground.Draw(
 _myBackground.Update(deltaTime * BackgroundSpeed); - Inside of `UpdatePlaying` background moves at a speed equal to the specified `BackgroundSpeed` multiplied by `deltaTime`, so that its movement is independent of the number of frames in the game
 
 [Open the main game source file](Logistics%20Hell/Logistics%20Hell/Game1.cs)
+
 [Open the scrolling background source file](Logistics%20Hell/Logistics%20Hell/Content/ScrollingBackground.cs)
 
 ### Starting state
@@ -210,10 +216,27 @@ I used and adapted code from the teaching materials and challenges for weeks 7, 
 I used them to implement player movement, graphics, obstacle generation, collisions, game states and sound effects.
 
 [MonoGame documentation. How To Make Scrolling Background](https://docs.monogame.net/articles/getting_to_know/howto/graphics/HowTo_Make_Scrolling_Background.html) 
+
 [How to link to a file with spaces in the filename in github README.md](https://stackoverflow.com/questions/47050129/how-to-link-to-a-file-with-spaces-in-the-filename-in-github-readme-md) 
+
+[Complete code listing .pdf](Evidence/Logistics_Hell_Code_Listing.pdf) 
+
+[MonoGame documentation. Package games for distribution](https://docs.monogame.net/articles/getting_started/packaging_games.html?tabs=windows) 
 
 ## Release and Known Issues
 
-<!-- Release link, version tag, known limitations and final status -->
+### Release Link
+[Download complete Logistics Hell archive](Release/Logistics_Hell_v0.1.3.zip) 
 
+### Version tag
+Version v0.1.3
 
+### Platform
+Windows x64
+
+### Known Issues
+If you start the game and then change the audio output device,
+the sound will not play through the newly selected device
+
+### Final Status
+Working game, but it could be further developed

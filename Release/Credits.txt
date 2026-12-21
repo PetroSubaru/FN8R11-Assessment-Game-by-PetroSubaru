@@ -1,0 +1,61 @@
+Game maded by Zakhar Sukovoi
+
+Sources and Attribution
+=======================
+
+road_background.png, hazard_model.png, player_model.png, logistics_hell_sprite_sheet.png
+Creator: Zakhar Sukovoi
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+No external source or third-party artwork was used.
+
+FN8R 11 Games Programming - Week 7 Asset Sources
+================================================
+
+Files
+-----
+HudFont.spritefont
+Creator: Gordon Stirling
+Source: Supplied directly with the Week 7 learning materials.
+Permission: May be used and modified for this course.
+Modifications to supplied version: None.
+Font reference: Arial, a system font installed on the campus Windows computers.
+
+Source and permission
+---------------------
+These files may be copied, modified and redistributed for Ayrshire College
+teaching, student practice and assessment preparation.
+
+FN8R 11 Games Programming - Week 12 Sound Assets
+==================================================
+Files
+-----
+menu_select.wav - short interface confirmation sound
+collect.wav     - ascending collectible sound
+damage.wav      - descending damage sound
+
+Source and permission
+=====================
+
+These original sound effects were generated procedurally for the Ayrshire College
+FN8R 11 Games Programming teaching materials. They do not contain recordings or
+samples taken from an external source.
+
+Students may use and adapt these files in class exercises and in their FN8R 11
+assessment game. If they are used in an assessment project, the README credits or
+asset table should identify them as "Ayrshire College FN8R 11 teaching assets".
+
+The filenames may be changed after they have been added to the MonoGame Content
+Pipeline, but the project README should still record the original source.
+
+Other used sources
+==================
+
+I used and adapted code from the teaching materials and challenges for weeks 7, 8, 9, 10 and 12.
+I used them to implement player movement, graphics, obstacle generation, collisions, game states and sound effects.
+
+[MonoGame documentation. How To Make Scrolling Background](https://docs.monogame.net/articles/getting_to_know/howto/graphics/HowTo_Make_Scrolling_Background.html) 
+[How to link to a file with spaces in the filename in github README.md](https://stackoverflow.com/questions/47050129/how-to-link-to-a-file-with-spaces-in-the-filename-in-github-readme-md) 
+[Complete code listing .pdf](Evidence/Logistics_Hell_Code_Listing.pdf) 
+[MonoGame documentation. Package games for distribution](https://docs.monogame.net/articles/getting_started/packaging_games.html?tabs=windows) 
+
